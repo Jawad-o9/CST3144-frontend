@@ -64,12 +64,15 @@ const myClub = createApp({
                 phoneRegex.test(this.orderDetails.phone);
         }
     },
+
     methods: {
         async fetchData() {
             const url = BASE_URL + "/lessons";  // match the port in server.js also 
             let response = await (fetch(url));
             this.products = await response.json();
+
         },
+
         async postOrder() {
             const order = {
                 name: this.fullName,
@@ -88,6 +91,15 @@ const myClub = createApp({
 
         async submitCheckout() {
             await this.postOrder();
+
+            for (let i = 0; i < this.products.length; i++) {
+                if (this.cartCount(this.products[i].id) > 0) {
+                    await this.updateLesson(this.products[i])
+                }
+            }
+
+            await this.fetchData();
+
             alert("Order submitted successfully!");
             this.cart = [];
             this.orderDetails.firstName = '';
@@ -96,6 +108,21 @@ const myClub = createApp({
             this.orderDetails.email = '';
             this.orderDetails.address = '';
             this.showProduct = true;
+        },
+
+        async updateLesson(lesson) {
+
+            let updateBody = {
+                availableInventory: lesson.availableInventory
+            };
+
+            const url = BASE_URL + "/lessons/" + lesson._id;
+            const options = {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(updateBody)
+            };
+            let response = await (fetch(url, options));
         },
 
         addToCart(product) {
