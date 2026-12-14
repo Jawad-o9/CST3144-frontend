@@ -27,6 +27,12 @@
         <div v-if="showProduct">
 
             <div>
+                <label> Search:
+                    <input type="text" v-model="searchQuery" @input="searchLessons" placeholder="Search lessons...">
+                </label>
+            </div>
+
+            <div>
                 <label> Sort By:
                     <select v-model="sortBy">
                         <option value="title">Title</option>

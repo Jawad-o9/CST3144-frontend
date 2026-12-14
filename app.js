@@ -11,6 +11,7 @@ const myClub = createApp({
             cart: [],
             sortBy: "title",
             sortOrder: "asc",
+            searchQuery: "",
             baseUrl: BASE_URL,
             orderDetails: {
                 firstName: '',
@@ -71,6 +72,16 @@ const myClub = createApp({
             let response = await (fetch(url));
             this.products = await response.json();
 
+        },
+
+        async searchLessons() {
+            if (this.searchQuery.trim() === "") {
+                await this.fetchData();
+            } else {
+                const url = BASE_URL + "/search/" + this.searchQuery.trim();
+                let response = await fetch(url);
+                this.products = await response.json();
+            }
         },
 
         async postOrder() {
