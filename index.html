@@ -4,9 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home</title>
+    <title>After School Club</title>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
 
     <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
 </head>
@@ -15,7 +17,7 @@
 
     <div id="app">
 
-        <!-- sitename and Checkout button -->
+        <!-- title and cart button -->
         <header>
             <h1>{{ sitename }}</h1>
             <button @click="showCheckout" :disabled="cartItemCount === 0">
@@ -23,16 +25,14 @@
             </button>
         </header>
 
-        <!-- Product List  View  shown when showProduct is true -->
+        <!-- lessons page -->
         <div v-if="showProduct">
 
-            <div>
+            <div class="controls">
                 <label> Search:
                     <input type="text" v-model="searchQuery" @input="searchLessons" placeholder="Search lessons...">
                 </label>
-            </div>
 
-            <div>
                 <label> Sort By:
                     <select v-model="sortBy">
                         <option value="title">Title</option>
@@ -50,33 +50,31 @@
                 </label>
             </div>
 
-            <div v-for="product in sortedProducts" :key="product.id">
-                <figure>
-                    <img :src="baseUrl + '/images/' + product.image" :alt="product.title" width="300"
-                        style="border-radius: 10%;">
-                </figure>
-                <i :class="product.icon"></i>
-                <h2 v-text="product.title"></h2>
-                <p v-text="product.description"></p>
-                <p>Location: {{ product.location }}</p>
-                <p>Price: £{{ product.price }}</p>
-                <p>Spaces left: {{ product.availableInventory }}</p>
-
-                <!-- Passing the current product to the method -->
-                <button @click="addToCart(product)" :disabled="!canAddToCart(product)">
-                    Add to cart
-                </button>
+            <div class="lessons">
+                <div class="lesson" v-for="product in sortedProducts" :key="product.id">
+                    <img :src="baseUrl + '/images/' + product.image" :alt="product.title">
+                    <i :class="product.icon"></i>
+                    <h2 v-text="product.title"></h2>
+                    <p v-text="product.description"></p>
+                    <p>Location: {{ product.location }}</p>
+                    <p>Price: £{{ product.price }}</p>
+                    <p>Spaces left: {{ product.availableInventory }}</p>
+    
+                    <button @click="addToCart(product)" :disabled="!canAddToCart(product)">
+                        Add to cart
+                    </button>
+                </div>
             </div>
         </div>
 
-        <!-- Checkout View (shown when showProduct is false) -->
+        <!-- cart page -->
         <div v-else>
             <h2>Shopping Cart</h2>
             <button @click="showCheckout">
                 Back to products
             </button>
 
-            <!-- Cart Items Summary & Remove button -->
+            <!-- cart items -->
             <div v-if="cartItemCount > 0">
                 <h3>Items in Cart</h3>
                 <div v-for="product in products" :key="product.id">

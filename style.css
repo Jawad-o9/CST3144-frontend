@@ -1,0 +1,44 @@
+/* basic page */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+/* title and cart button */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* search and sort */
+.controls {
+    margin-bottom: 20px;
+}
+
+/* lesson cards grid */
+.lessons {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.lesson {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.lesson img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+button {
+    padding: 6px 12px;
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
