@@ -1,6 +1,6 @@
 const { createApp } = Vue;
 
-const BASE_URL = "http://localhost:3000";
+const BASE_URL = "https://backend-m00979575.onrender.com";
 
 const myClub = createApp({
     data() {
