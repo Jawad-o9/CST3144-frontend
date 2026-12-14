@@ -17,9 +17,7 @@ const myClub = createApp({
             orderDetails: {
                 firstName: "",
                 lastName: "",
-                phone: "",
-                email: "",
-                address: ""
+                phone: ""
             }
         };
     },
@@ -44,26 +42,32 @@ const myClub = createApp({
             const sortOrder = this.sortOrder;
 
             function compare(a, b) {
-                if (a[sortBy] > b[sortBy]) {
-                    return sortOrder === "asc" ? 1 : -1;
-                }
-                if (a[sortBy] < b[sortBy]) {
-                    return sortOrder === "asc" ? -1 : 1;
-                }
-                return 0;
+                let result = 0;
+                if (a[sortBy] > b[sortBy]) result = 1;
+                if (a[sortBy] < b[sortBy]) result = -1;
+                // flip it for descending
+                if (sortOrder === "desc") result = -result;
+                return result;
             }
 
             return this.products.slice(0).sort(compare);
         },
 
-        // letters only names, numbers only phone
-        canSubmitOrder() {
+        // letters only
+        nameValid() {
             const nameRegex = /^[A-Za-z]+$/;
-            const phoneRegex = /^[0-9]+$/;
-            return this.cart.length > 0 &&
-                nameRegex.test(this.orderDetails.firstName) &&
-                nameRegex.test(this.orderDetails.lastName) &&
-                phoneRegex.test(this.orderDetails.phone);
+            return nameRegex.test(this.orderDetails.firstName) &&
+                nameRegex.test(this.orderDetails.lastName);
+        },
+
+        // 10 or 11 numbers
+        phoneValid() {
+            const phoneRegex = /^[0-9]{10,11}$/;
+            return phoneRegex.test(this.orderDetails.phone);
+        },
+
+        canSubmitOrder() {
+            return this.cart.length > 0 && this.nameValid && this.phoneValid;
         }
     },
 
@@ -125,7 +129,7 @@ const myClub = createApp({
 
             // reset everything
             this.cart = [];
-            this.orderDetails = { firstName: "", lastName: "", phone: "", email: "", address: "" };
+            this.orderDetails = { firstName: "", lastName: "", phone: "" };
             this.showProduct = true;
         },
 

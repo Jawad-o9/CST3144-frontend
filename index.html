@@ -94,14 +94,14 @@
                     <p>First Name: <input v-model.trim="orderDetails.firstName"></p>
                     <p>Last Name: <input v-model.trim="orderDetails.lastName"></p>
                     <p>Phone: <input v-model.trim="orderDetails.phone"></p>
-                    <p>Email: <input v-model.trim="orderDetails.email"></p>
-                    <p>Address: <input v-model.trim="orderDetails.address"></p>
 
-                    <h2>Purchase Summary </h2>
+                    <!-- form errors -->
+                    <p class="error" v-if="!nameValid">Name: letters only</p>
+                    <p class="error" v-if="!phoneValid">Phone: 10 or 11 numbers only</p>
+
+                    <h2>Purchase Summary</h2>
                     <p>Full Name: {{ fullName }}</p>
                     <p>Phone Number: {{ orderDetails.phone }}</p>
-                    <p>Email Address: {{ orderDetails.email }}</p>
-                    <p>Address: {{ orderDetails.address }}</p>
                     <p>Total Items: {{ cartItemCount }}</p>
 
                     <button @click="submitCheckout" :disabled="!canSubmitOrder">
